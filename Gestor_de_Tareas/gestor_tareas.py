@@ -22,9 +22,20 @@ class GestorTareas:
     def listar_tareas(self):
      return list(self.tareas)
 
+    def _buscar_tarea(self, id_tarea):
+      for tarea in self.tareas:
+        if tarea['id'] == id_tarea:
+            return tarea
+
+        raise ValueError(f'No existe la tarea {id_tarea}')
+
     def completar_tarea(self, id_tarea):
-         for tarea in self.tareas:
-             if tarea['id'] == id_tarea:
-                 tarea['completada'] = True
-                 return tarea
-         raise ValueError(f'No existe la tarea {id_tarea}')
+       tarea = self._buscar_tarea(id_tarea)
+       tarea['completada'] = True
+       
+       return tarea
+
+    def eliminar_tarea(self, id_tarea):
+      tarea = self._buscar_tarea(id_tarea)
+      self.tareas.remove(tarea)
+      

@@ -17,3 +17,8 @@ class TestgestorTareas(unittest.TestCase):
      def test_tarea_nueva_no_completada(self):
          tarea= self.gestor.agregar_tarea('Hacer la tarea')
          self.assertFalse(tarea['completada'])
+    
+     def test_completar_tarea(self):
+         tarea = self.gestor.agregar_tarea('Hacer la tarea')
+         self.gestor.completar_tarea(tarea['id'])
+         self.assertTrue(self.gestor.listar_tareas()[0]['completada'])

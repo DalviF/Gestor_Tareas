@@ -20,4 +20,11 @@ class GestorTareas:
         return tarea
         
     def listar_tareas(self):
-            return list(self.tareas)
+     return list(self.tareas)
+
+    def completar_tarea(self, id_tarea):
+         for tarea in self.tareas:
+             if tarea['id'] == id_tarea:
+                 tarea['completada'] = True
+                 return tarea
+         raise ValueError(f'No existe la tarea {id_tarea}')
